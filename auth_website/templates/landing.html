@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歡迎來到我們的平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🚀 MyPlatform</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">首頁</a></li>
+                <li><a href="#features" class="nav-link">功能</a></li>
+                <li><a href="/games" class="nav-link">🎮 遊戲中心</a></li>
+                <li><a href="/dashboard" class="nav-link">儀表板</a></li>
+                <li><a href="#about" class="nav-link">關於</a></li>
+                <li><a href="#contact" class="nav-link">聯繫</a></li>
+            </ul>
+            <div class="nav-user">
+                <span class="user-name">{{ user.username }}</span>
+                <button id="logoutBtn" class="logout-btn">登出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                歡迎回來，<span class="highlight">{{ user.username }}</span>
+            </h1>
+            <p class="hero-subtitle">
+                探索無限可能的數位世界
+            </p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">活躍用戶</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">正常運行時間</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">全天候支援</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">強大的功能</h2>
+            <p class="section-subtitle">為您打造的完美解決方案</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">安全可靠</h3>
+                    <p class="feature-description">
+                        採用業界領先的加密技術，保護您的數據安全
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">極速體驗</h3>
+                    <p class="feature-description">
+                        優化的性能，為您提供流暢的使用體驗
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">精美設計</h3>
+                    <p class="feature-description">
+                        現代化的界面設計，帶來愉悅的視覺享受
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">響應式設計</h3>
+                    <p class="feature-description">
+                        完美適配各種設備，隨時隨地使用
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3 class="feature-title">即時同步</h3>
+                    <p class="feature-description">
+                        數據即時同步，多設備無縫切換
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3 class="feature-title">智能助手</h3>
+                    <p class="feature-description">
+                        AI powered 智能助手，提升您的工作效率
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">關於我們</h2>
+                    <p class="about-description">
+                        我們致力於打造最優質的數位體驗平台，為用戶提供安全、便捷、高效的服務。
+                        通過不斷創新和優化，我們希望能夠成為您最值得信賴的數位夥伴。
+                    </p>
+                    <p class="about-description">
+                        加入時間：<strong>{{ user.created_at.strftime('%Y年%m月%d日') }}</strong>
+                    </p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>企業級安全保障</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>專業技術團隊</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>持續創新發展</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="visual-card">
+                        <div class="visual-glow"></div>
+                        <div class="visual-content">
+                            <h3>您的帳戶資訊</h3>
+                            <div class="user-info">
+                                <div class="info-row">
+                                    <span class="info-label">用戶名：</span>
+                                    <span class="info-value">{{ user.username }}</span>
+                                </div>
+                                {% if user.email %}
+                                <div class="info-row">
+                                    <span class="info-label">電子郵件：</span>
+                                    <span class="info-value">{{ user.email }}</span>
+                                </div>
+                                {% endif %}
+                                <div class="info-row">
+                                    <span class="info-label">會員等級：</span>
+                                    <span class="info-value badge">高級會員</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">聯繫我們</h2>
+            <p class="section-subtitle">有任何問題？我們隨時為您服務</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>電子郵件</h3>
+                    <p>support@myplatform.com</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>在線客服</h3>
+                    <p>24/7 即時支援</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">🌐</div>
+                    <h3>社群媒體</h3>
+                    <p>關注我們的最新動態</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 MyPlatform. All rights reserved.</p>
+            <p class="footer-tagline">用心打造，值得信賴</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+
+</html>

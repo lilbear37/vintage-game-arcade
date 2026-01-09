@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用戶儀表板 - MyPlatform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🚀 MyPlatform</div>
+            <div class="nav-user">
+                <span class="user-name">{{ user.username }}</span>
+                <button id="logoutBtn" class="logout-btn">登出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="/dashboard" class="menu-item active">
+                    <span class="icon">📊</span>
+                    <span>儀表板</span>
+                </a>
+                <a href="/landing" class="menu-item">
+                    <span class="icon">🏠</span>
+                    <span>首頁</span>
+                </a>
+                <a href="/games" class="menu-item">
+                    <span class="icon">🎮</span>
+                    <span>遊戲中心</span>
+                </a>
+                {% if user.is_admin() %}
+                <a href="/admin/dashboard" class="menu-item admin-link">
+                    <span class="icon">⚙️</span>
+                    <span>管理後台</span>
+                </a>
+                {% endif %}
+            </div>
+        </aside>
+
+        <!-- Main Dashboard-->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>歡迎回來，{{ user.username }}！</h1>
+                <p>這是您的個人儀表板</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <div class="stat-label">會員天數</div>
+                        <div class="stat-value" id="daysMember">-</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <div class="stat-label">連續登入</div>
+                        <div class="stat-value" id="loginStreak">-</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✨</div>
+                    <div class="stat-info">
+                        <div class="stat-label">總活動數</div>
+                        <div class="stat-value" id="totalActivity">-</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <div class="stat-label">成就</div>
+                        <div class="stat-value" id="achievements">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>每週活動趨勢</h3>
+                    <canvas id="activityChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>任務完成狀態</h3>
+                    <canvas id="taskChart"></canvas>
+                </div>
+            </div>
+
+            <!-- User Info Card -->
+            <div class="info-card">
+                <h3>您的帳戶資訊</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">用戶名：</span>
+                        <span class="info-value">{{ user.username }}</span>
+                    </div>
+                    {% if user.email %}
+                    <div class="info-item">
+                        <span class="info-label">電子郵件：</span>
+                        <span class="info-value">{{ user.email }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="info-item">
+                        <span class="info-label">註冊日期：</span>
+                        <span class="info-value">{{ user.created_at.strftime('%Y年%m月%d日') }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">帳戶狀態：</span>
+                        <span class="info-value"><span class="badge-active">活躍</span></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

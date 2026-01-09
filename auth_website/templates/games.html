@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="app-container">
+
+        <!-- Main Menu -->
+        <section id="menu-view" class="view active">
+            <header>
+                <h1>VINTAGE GAME</h1>
+                <p>Select your challenge</p>
+                <div style="margin-top: 20px;">
+                    <a href="{{ url_for('dashboard') }}" style="color: #fff; text-decoration: none; background: #6366f1; padding: 10px 20px; border-radius: 8px; display: inline-block;">← Back to Dashboard</a>
+                </div>
+            </header>
+
+            <div class="cards-container">
+                <!-- Card 1: Bubble Shooter -->
+                <div class="game-card" onclick="openGame('bubble-shooter')">
+                    <img src="{{ url_for('static', filename='img/bubble_thumb.png') }}" alt="Bubble Shooter" class="card-thumb">
+                    <div class="card-content">
+                        <h2>Bubble Shooter</h2>
+                        <p>Classic match-3 puzzle action.</p>
+                        <div class="play-btn">PLAY NOW</div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Retro Fishing -->
+                <div class="game-card" onclick="openGame('fishing')">
+                    <img src="{{ url_for('static', filename='img/fishing_thumb.png') }}" alt="Retro Fishing" class="card-thumb">
+                    <div class="card-content">
+                        <h2>Retro Fishing</h2>
+                        <p>Relax and catch neon bass.</p>
+                        <div class="play-btn">PLAY NOW</div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Greedy Snake -->
+                <div class="game-card" onclick="openGame('snake')">
+                    <img src="{{ url_for('static', filename='img/snake_thumb.png') }}" alt="Greedy Snake" class="card-thumb">
+                    <div class="card-content">
+                        <h2>Greedy Snake</h2>
+                        <p>Eat bugs, get long.</p>
+                        <div class="play-btn">PLAY NOW</div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Solitaire -->
+                <div class="game-card" onclick="openGame('solitaire')">
+                    <img src="{{ url_for('static', filename='img/solitaire_thumb.png') }}" alt="Solitaire" class="card-thumb">
+                    <div class="card-content">
+                        <h2>接龍</h2>
+                        <p>Classic Klondike card game.</p>
+                        <div class="play-btn">PLAY NOW</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game View -->
+        <section id="game-view" class="view">
+            <button id="back-btn" onclick="showMenu()">← BACK TO MENU</button>
+
+            <div class="game-layout">
+                <div id="game-stage">
+                    <!-- Canvas will be injected or shown here -->
+                    <canvas id="bubble-canvas" width="800" height="600"></canvas>
+                    <div id="game-overlay" class="hidden">
+                        <h2 id="overlay-msg">GAME OVER</h2>
+                        <button onclick="window.bubbleGame.restart()">RESTART</button>
+                    </div>
+                </div>
+
+                <div class="instructions-panel">
+                    <h3>HOW TO PLAY</h3>
+                    <ul>
+                        <li><strong>Aim:</strong> Move Mouse</li>
+                        <li><strong>Shoot:</strong> Left Click</li>
+                        <li><strong>Clear:</strong> Match 3+ bubbles</li>
+                    </ul>
+                    <div class="key-hint">
+                        <span class="key">R</span> Restart
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/bubble_shooter.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/fishing.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/snake.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/solitaire.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>

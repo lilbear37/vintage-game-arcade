@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理後台 - MyPlatform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">⚙️ Admin Panel</div>
+            <nav class="admin-nav">
+                <a href="/admin/dashboard" class="nav-item active">
+                    <span class="icon">📊</span>
+                    <span>儀表板</span>
+                </a>
+                <a href="/admin/users" class="nav-item">
+                    <span class="icon">👥</span>
+                    <span>用戶管理</span>
+                </a>
+                <a href="/games" class="nav-item">
+                    <span class="icon">🎮</span>
+                    <span>遊戲中心</span>
+                </a>
+                <a href="/dashboard" class="nav-item">
+                    <span class="icon">🏠</span>
+                    <span>用戶視圖</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-header">
+                <h1>管理後台儀表板</h1>
+                <div class="admin-user">
+                    <span>管理員：{{ user.username }}</span>
+                    <button id="logoutBtn" class="logout-btn">登出</button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <div class="stat-label">總用戶數</div>
+                        <div class="stat-value" id="totalUsers">-</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-label">活躍用戶</div>
+                        <div class="stat-value" id="activeUsers">-</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🆕</div>
+                    <div class="stat-info">
+                        <div class="stat-label">本週新用戶</div>
+                        <div class="stat-value" id="newUsers">-</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <div class="stat-label">最近登入</div>
+                        <div class="stat-value" id="recentLogins">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <h3>用戶註冊趨勢（近30天）</h3>
+                    <canvas id="registrationChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>用戶角色分布</h3>
+                    <canvas id="roleChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>快速操作</h3>
+                <div class="action-grid">
+                    <a href="/admin/users" class="action-btn">
+                        <span class="icon">👥</span>
+                        <span>管理用戶</span>
+                    </a>
+                    <button class="action-btn" id="refreshStats">
+                        <span class="icon">🔄</span>
+                        <span>刷新數據</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+
+</html>

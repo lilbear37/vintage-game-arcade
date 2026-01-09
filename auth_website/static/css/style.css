@@ -1,0 +1,378 @@
+:root {
+    --bg-color: #0c0c00;
+    /* Very dark yellow/black */
+    --card-bg: rgba(20, 20, 0, 0.8);
+    --accent: #ffff00;
+    /* NEON YELLOW */
+    --accent-hover: #ccff00;
+    --text-primary: #ffff00;
+    --text-secondary: #aaaa00;
+    --glass-border: rgba(255, 255, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', 'Courier New', monospace;
+    /* Monospace fits vintage better */
+    background-color: var(--bg-color);
+    background-image:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 2px 100%;
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-shadow: 0 0 5px rgba(255, 255, 0, 0.5);
+    /* Ambient glow */
+}
+
+/* Scanline effect */
+body::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+#app-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+}
+
+.view {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: scale(0.95);
+}
+
+.view.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: scale(1);
+}
+
+header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 4rem;
+    letter-spacing: 5px;
+    font-family: 'Courier New', monospace;
+    color: var(--accent);
+    text-shadow:
+        0 0 10px var(--accent),
+        0 0 20px var(--accent),
+        0 0 40px var(--accent);
+    text-transform: uppercase;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cards-container {
+    display: flex;
+    gap: 2rem;
+}
+
+.game-card {
+    width: 280px;
+    height: 360px;
+    background: var(--card-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: 4px;
+    /* Sharper corners for vintage feel */
+    box-shadow: 0 0 15px rgba(255, 255, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px var(--accent);
+    border-color: var(--accent);
+    background: rgba(40, 40, 0, 0.9);
+}
+
+.card-thumb {
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+    border-bottom: 2px solid var(--accent);
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.game-card:hover .card-thumb {
+    opacity: 1;
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    padding: 1.5rem;
+    height: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.game-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    text-shadow: 0 0 5px var(--accent);
+}
+
+.game-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.play-btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 0;
+    /* Boxy button */
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-align: center;
+    width: 100%;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.2);
+}
+
+.game-card:hover .play-btn {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 20px var(--accent);
+}
+
+.game-card.locked {
+    opacity: 0.6;
+    border-style: dashed;
+    padding: 2rem;
+    justify-content: flex-end;
+}
+
+.game-card.locked:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--text-secondary);
+}
+
+.game-card.locked .play-btn {
+    border-color: var(--text-secondary);
+    color: var(--text-secondary);
+}
+
+/* GAME STAGE & LAYOUT */
+.game-layout {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    position: relative;
+}
+
+#game-stage {
+    position: relative;
+    box-shadow: 0 0 30px var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.instructions-panel {
+    width: 240px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--accent);
+    border-radius: 0;
+    padding: 1.5rem;
+    animation: fadeSlideIn 0.5s ease 0.2s backwards;
+    align-self: flex-end;
+    height: fit-content;
+    box-shadow: 0 0 15px rgba(255, 255, 0, 0.2);
+}
+
+.instructions-panel h3 {
+    color: var(--accent);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--accent);
+    border-bottom: 1px dashed var(--accent);
+    padding-bottom: 0.5rem;
+}
+
+.instructions-panel ul {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.instructions-panel li {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+}
+
+.instructions-panel li strong {
+    color: var(--accent);
+}
+
+.key-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    border-top: 1px dashed var(--glass-border);
+    padding-top: 1rem;
+}
+
+.key {
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 2px 8px;
+    color: var(--accent);
+    font-weight: bold;
+    font-family: monospace;
+    box-shadow: 0 0 5px var(--accent);
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+canvas {
+    background: #000;
+    display: block;
+}
+
+#back-btn {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+#back-btn:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 20px var(--accent);
+}
+
+#game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+#game-overlay.hidden {
+    display: none;
+}
+
+#game-overlay h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent);
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+}
+
+#game-overlay button {
+    padding: 1rem 3rem;
+    font-size: 1.5rem;
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 0;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px var(--accent);
+    transition: all 0.2s;
+}
+
+#game-overlay button:hover {
+    background: var(--accent);
+    color: black;
+    box-shadow: 0 0 30px var(--accent);
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歡迎來到我們的平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/public.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🚀 MyPlatform</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">首頁</a></li>
+                <li><a href="#features" class="nav-link">功能</a></li>
+                <li><a href="#about" class="nav-link">關於</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="/auth" class="btn-login">登入</a>
+                <a href="/auth" class="btn-signup">註冊</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                打造您的<span class="highlight">數位未來</span>
+            </h1>
+            <p class="hero-subtitle">
+                最先進的會員管理系統，為您的業務賦能
+            </p>
+            <div class="hero-buttons">
+                <a href="/auth" class="btn-primary">立即開始</a>
+                <a href="#features" class="btn-secondary">了解更多</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">活躍用戶</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">正常運行</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">技術支援</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">強大的功能</h2>
+            <p class="section-subtitle">為您打造的完美解決方案</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">會員管理</h3>
+                    <p class="feature-description">輕鬆管理所有會員資料，提供完整的用戶生命週期管理</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">數據分析</h3>
+                    <p class="feature-description">即時數據統計與視覺化圖表，洞察業務趨勢</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">安全保障</h3>
+                    <p class="feature-description">企業級加密技術，保護您的數據安全</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">高效運營</h3>
+                    <p class="feature-description">自動化流程，提升工作效率</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">精美設計</h3>
+                    <p class="feature-description">現代化界面，極致用戶體驗</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">響應式設計</h3>
+                    <p class="feature-description">完美適配各種設備與螢幕尺寸</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">關於我們</h2>
+                    <p class="about-description">
+                        我們致力於打造最優質的會員管理平台，為企業提供全方位的數位化解決方案。
+                        通過創新技術和專業服務，幫助您實現業務增長。
+                    </p>
+                    <ul class="about-list">
+                        <li>✓ 專業的技術團隊支援</li>
+                        <li>✓ 持續的產品創新升級</li>
+                        <li>✓ 完善的客戶服務體系</li>
+                        <li>✓ 靈活的定制化方案</li>
+                    </ul>
+                    <a href="/auth" class="btn-primary">加入我們</a>
+                </div>
+                <div class="about-visual">
+                    <div class="visual-box">
+                        <div class="visual-item">
+                            <div class="visual-icon">🎯</div>
+                            <h4>我們的使命</h4>
+                            <p>為每一位客戶創造價值</p>
+                        </div>
+                        <div class="visual-item">
+                            <div class="visual-icon">💡</div>
+                            <h4>我們的願景</h4>
+                            <p>成為業界領先的平台</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">🚀 MyPlatform</div>
+                    <p>專業的會員管理解決方案</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>產品</h4>
+                        <ul>
+                            <li><a href="#features">功能介紹</a></li>
+                            <li><a href="/auth">註冊帳號</a></li>
+                            <li><a href="/auth">登入系統</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>支援</h4>
+                        <ul>
+                            <li><a href="#about">關於我們</a></li>
+                            <li><a href="#">聯繫我們</a></li>
+                            <li><a href="#">幫助中心</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 MyPlatform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
